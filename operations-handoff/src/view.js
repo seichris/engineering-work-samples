@@ -121,7 +121,7 @@ function steps(state) {
     { name: 'Decide review items', ...review },
     {
       name: 'Decide each action',
-      done: counts.actionTotal > 0 && counts.actionDecided === counts.actionTotal,
+      done: counts.included > 0 && counts.actionDecided === counts.actionTotal,
       ready: counts.actionTotal > 0,
       detail: !loaded
         ? 'Waiting for a case'

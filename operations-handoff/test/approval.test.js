@@ -265,6 +265,10 @@ test('the status steps follow the work: to do, done, and waiting on what comes b
   assert.deepEqual(stepStates(prepared), ['Done', 'Done', 'Done', 'To do', 'Waiting']);
   assert.equal(currentStep(prepared), 'Approve');
 
+  const allExcluded = decideAll(prepared, 'exclude');
+  assert.deepEqual(stepStates(allExcluded), ['Done', 'Done', 'To do', 'Waiting', 'Waiting']);
+  assert.equal(currentStep(allExcluded), 'Decide each action');
+
   const approved = run(prepared, { type: 'approve' });
   assert.deepEqual(stepStates(approved), ['Done', 'Done', 'Done', 'Done', 'To do']);
   assert.deepEqual(stepStates(run(approved, { type: 'simulate' })), ['Done', 'Done', 'Done', 'Done', 'Done']);
