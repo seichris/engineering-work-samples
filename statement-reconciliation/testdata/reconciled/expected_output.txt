@@ -1,0 +1,20 @@
+Statement reconciliation
+
+Records read
+  provider statement    3
+  internal ledger       3
+
+Denominations (amounts are compared as integers of each asset's smallest unit)
+  BTC   8 decimals, 1 unit = 0.00000001 BTC
+  ETH   18 decimals, 1 unit = 0.000000000000000001 ETH
+  EUR   2 decimals, 1 unit = 0.01 EUR
+
+References
+  matched               3
+  duplicate reference   0
+  amount mismatch       0
+  asset mismatch        0
+  missing in ledger     0
+  missing in statement  0
+
+Result: RECONCILED (3 of 3 references matched)
