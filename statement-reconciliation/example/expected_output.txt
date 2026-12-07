@@ -1,0 +1,46 @@
+Statement reconciliation
+
+Records read
+  provider statement    8
+  internal ledger       9
+
+Denominations (amounts are compared as integers of each asset's smallest unit)
+  BTC   8 decimals, 1 unit = 0.00000001 BTC
+  ETH   18 decimals, 1 unit = 0.000000000000000001 ETH
+  EUR   2 decimals, 1 unit = 0.01 EUR
+  USDC  6 decimals, 1 unit = 0.000001 USDC
+
+References
+  matched               4
+  duplicate reference   1
+  amount mismatch       1
+  asset mismatch        1
+  missing in ledger     1
+  missing in statement  1
+
+Duplicate reference: used more than once on one side, so none of its records were matched
+  PRV-1008
+    statement line 9: -1.500000000000000000 ETH (-1500000000000000000 units), 2026-01-20T18:20:33Z
+    ledger    line 9: -1.500000000000000000 ETH (-1500000000000000000 units), 2026-01-20T18:20:36Z
+    ledger    line 10: -1.500000000000000000 ETH (-1500000000000000000 units), 2026-01-20T18:21:02Z
+
+Amount mismatch: same reference and asset, different amount
+  PRV-1004
+    statement line 5: -120.500000 USDC (-120500000 units), 2026-01-08T08:00:12Z
+    ledger    line 5: -120.050000 USDC (-120050000 units), 2026-01-08T08:00:15Z
+    ledger minus statement: 0.450000 USDC (450000 units)
+
+Asset mismatch: same reference, different asset, so amounts are not compared
+  PRV-1006
+    statement line 7: 75.250000 USDC (75250000 units), 2026-01-12T13:45:00Z
+    ledger    line 7: 75.25 EUR (7525 units), 2026-01-12T13:45:03Z
+
+Missing in ledger: in the provider statement only
+  PRV-1007
+    statement line 8: 0.01000000 BTC (1000000 units), 2026-01-15T07:30:00Z
+
+Missing in statement: in the internal ledger only
+  PRV-1009
+    ledger    line 8: 1000.000000 USDC (1000000000 units), 2026-01-18T14:22:10Z
+
+Result: NOT RECONCILED (4 of 9 references matched)
