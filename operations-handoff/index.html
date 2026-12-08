@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The page may load its own scripts and styles and nothing else. It cannot connect out or submit a form. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Vendor onboarding handoff (synthetic demo)</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the case workspace</a>
+
+    <header class="masthead">
+      <div class="masthead__title">
+        <p class="eyebrow">Work sample · synthetic data only</p>
+        <h1>Vendor onboarding handoff</h1>
+        <p class="persona">You are viewing as <strong>Operations manager</strong> (mock persona, no account).</p>
+      </div>
+      <p class="sandbox">
+        <strong>Sandbox.</strong> Nothing on this page sends a message, saves a record or signs in to anything.
+        Approving only changes the preview on this page.
+      </p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <noscript>
+        <p class="alert">This demo needs JavaScript to load a case and draft the checklist.</p>
+      </noscript>
+
+      <section class="panel loader" aria-labelledby="load-heading">
+        <h2 id="load-heading">Load a case</h2>
+        <div class="loader__row">
+          <div class="field">
+            <label for="case-select">Synthetic vendor-onboarding case</label>
+            <select id="case-select" aria-describedby="case-summary"></select>
+          </div>
+          <button type="button" id="load-btn" class="button button--primary" data-event="load">Load case</button>
+          <button type="button" id="clear-btn" class="button" data-event="clear">Clear</button>
+        </div>
+        <p class="loader__summary" id="case-summary"></p>
+      </section>
+
+      <section class="panel status" aria-labelledby="status-heading">
+        <div id="region-status"></div>
+        <p class="latest" id="announcer" role="status"></p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel" id="region-case" aria-labelledby="case-heading"></section>
+        <div class="workspace__main">
+          <section class="panel" id="region-review" aria-labelledby="review-heading"></section>
+          <section class="panel" id="region-checklist" aria-labelledby="checklist-heading"></section>
+          <section class="panel" id="region-approval" aria-labelledby="approval-heading"></section>
+        </div>
+      </div>
+
+      <section class="panel pipeline" aria-labelledby="pipeline-heading">
+        <h2 id="pipeline-heading" tabindex="-1">How a proposal is made, and where a production LLM would fit</h2>
+        <ol class="pipeline__steps">
+          <li>
+            <h3>1. Evidence</h3>
+            <p>Short excerpts from the case file. Here they are synthetic and built into the page.</p>
+          </li>
+          <li class="pipeline__seam">
+            <h3>2. Propose <span class="pipeline__flag">LLM seam</span></h3>
+            <p>
+              <strong>Today:</strong> deterministic local keyword rules. Not an AI model.
+              <strong>In production:</strong> one LLM call would replace this step and return the same shape:
+              actions, an owner for each, and the quotes it relied on.
+            </p>
+          </li>
+          <li>
+            <h3>3. Check</h3>
+            <p>
+              Deterministic code, whoever proposed. An action with an unknown owner, or a quote that is not
+              in the cited excerpt, is withheld. Conflicts and missing evidence become review items.
+            </p>
+          </li>
+          <li>
+            <h3>4. Approve</h3>
+            <p>A person decides every item and approves. In this demo that only updates a preview.</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footnote">
+      <p>
+        All vendors, references, figures and roles are invented. No real users, data, accounts or credentials
+        are involved.
+      </p>
+    </footer>
+  </body>
+</html>

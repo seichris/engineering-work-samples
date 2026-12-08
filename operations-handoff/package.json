@@ -1,0 +1,14 @@
+{
+  "name": "operations-handoff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Approval-first vendor-onboarding handoff demo. Synthetic data, no dependencies, nothing sent.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
